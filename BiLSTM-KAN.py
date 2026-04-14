@@ -66,9 +66,9 @@ for train_index, val_index in kf.split(features):
     epoch_losses = []
     for epoch in range(args.num_epochs):
         model.train()
+        optimiser.zero_grad()
         y_train_pred = model(x_train_fold_tensor)
         loss = criterion(y_train_pred, y_train_fold_tensor)
-        optimiser.zero_grad()
         loss.backward()
         optimiser.step()
         epoch_losses.append(loss.item())
